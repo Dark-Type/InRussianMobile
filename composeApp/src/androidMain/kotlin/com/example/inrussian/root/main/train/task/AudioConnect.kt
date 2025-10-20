@@ -56,9 +56,9 @@ import com.example.inrussian.components.main.train.tasks.interfaces.AudioConnect
 import com.example.inrussian.components.main.train.tasks.interfaces.AudioConnectTaskComponent.RectF
 import com.example.inrussian.root.main.train.task.Colors.variantBackground
 import com.example.inrussian.ui.theme.DarkGrey
-import com.example.inrussian.ui.theme.PuzzleLayoutIn
-import com.example.inrussian.ui.theme.PuzzleLayoutOut
-import com.example.inrussian.ui.theme.TabSide
+import com.example.inrussian.ui.theme.components.PuzzleLayoutIn
+import com.example.inrussian.ui.theme.components.PuzzleLayoutOut
+import com.example.inrussian.ui.theme.components.TabSide
 import com.example.inrussian.utils.Piece
 import com.example.inrussian.utils.RowModel
 import com.example.inrussian.utils.RowModel.PairRow

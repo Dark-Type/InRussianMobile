@@ -1,13 +1,10 @@
-package com.example.inrussian.ui.theme
+package com.example.inrussian.ui.theme.components
 
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffXfermode
+import android.graphics.Paint
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,6 +25,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.inrussian.ui.theme.Blue
 
 enum class TabSide { LEFT, RIGHT, TOP, BOTTOM }
 
@@ -52,17 +50,17 @@ fun PuzzleLayoutIn(
                     val native = canvas.nativeCanvas
                     val save = native.saveLayer(0f, 0f, size.width, size.height, null)
 
-                    val bgPaint = android.graphics.Paint().apply {
+                    val bgPaint = Paint().apply {
                         color = background.toArgb()
                         isAntiAlias = true
                     }
                     native.drawRect(0f, 0f, size.width, size.height, bgPaint)
 
-                    val clearPaint = android.graphics.Paint().apply {
+                   /*TODO val clearPaint = Paint().apply {
                         isAntiAlias = true
-                        xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
+                        Paint.setXfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
                     }
-
+*/
                     var cx = size.width
                     var cy = size.height / 2f
 
@@ -88,7 +86,7 @@ fun PuzzleLayoutIn(
                         }
                     }
 
-                    native.drawCircle(cx, cy, r, clearPaint)
+                  //TODO  native.drawCircle(cx, cy, r, clearPaint)
                     native.restoreToCount(save)
                 }
             }

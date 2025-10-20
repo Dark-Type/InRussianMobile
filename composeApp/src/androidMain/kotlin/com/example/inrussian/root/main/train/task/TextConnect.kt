@@ -1,23 +1,18 @@
 package com.example.inrussian.root.main.train.task
 
-import android.service.quicksettings.Tile
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -36,8 +31,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Color.Companion.Red
-import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -50,9 +43,9 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.example.inrussian.components.main.train.tasks.interfaces.TextConnectTaskComponent
 import com.example.inrussian.components.main.train.tasks.interfaces.TextConnectTaskComponent.PointF
 import com.example.inrussian.components.main.train.tasks.interfaces.TextConnectTaskComponent.RectF
-import com.example.inrussian.ui.theme.PuzzleLayoutIn
-import com.example.inrussian.ui.theme.PuzzleLayoutOut
-import com.example.inrussian.ui.theme.TabSide
+import com.example.inrussian.ui.theme.components.PuzzleLayoutIn
+import com.example.inrussian.ui.theme.components.PuzzleLayoutOut
+import com.example.inrussian.ui.theme.components.TabSide
 import com.example.inrussian.utils.Piece
 import com.example.inrussian.utils.RowModel
 import com.example.inrussian.utils.RowModel.PairRow

@@ -28,8 +28,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.example.inrussian.components.onboarding.education.EducationComponent
-import com.example.inrussian.ui.theme.BackButton
-import com.example.inrussian.ui.theme.ContinueButton
+import com.example.inrussian.ui.theme.components.BackButton
+import com.example.inrussian.ui.theme.components.ContinueButton
 import com.example.inrussian.ui.theme.Orange
 import inrussian.composeapp.generated.resources.Res
 import inrussian.composeapp.generated.resources.activity_type

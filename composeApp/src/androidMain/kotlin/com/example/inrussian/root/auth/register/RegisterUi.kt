@@ -2,13 +2,8 @@ package com.example.inrussian.root.auth.register
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -21,10 +16,9 @@ import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.value.MutableValue
 import com.example.inrussian.components.auth.register.RegisterComponent
-import com.example.inrussian.stores.auth.register.RegisterStore
-import com.example.inrussian.ui.theme.BackButton
-import com.example.inrussian.ui.theme.CommonButton
-import com.example.inrussian.ui.theme.CommonTextField
+import com.example.inrussian.ui.theme.components.BackButton
+import com.example.inrussian.ui.theme.components.CommonButton
+import com.example.inrussian.ui.theme.components.CommonTextField
 import inrussian.composeapp.generated.resources.Res
 import inrussian.composeapp.generated.resources.cancel
 import inrussian.composeapp.generated.resources.confirm_password
@@ -42,6 +36,7 @@ import org.jetbrains.compose.resources.vectorResource
 @Composable
 fun RegisterUi(component: RegisterComponent) {
     val state by component.state.subscribeAsState()
+
     val context = LocalContext.current
     val currentColors = LocalExtraColors.current
 
@@ -50,74 +45,62 @@ fun RegisterUi(component: RegisterComponent) {
             .background(currentColors.baseBackground)
             .padding(horizontal = 16.dp)
     ) {
-        Row(modifier = Modifier.padding(top = 32.dp)) {
-            BackButton(enable = true, onClick = component::onBackClicked)
-        }
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-        ) {
-            Image(
-                painter = painterResource(Res.drawable.placeholder),
-                "",
-                modifier = Modifier
-                    .fillMaxSize()
-            )
-        }
+        BackButton(enable = true, onClick = component::onBackClicked)
 
-        Column(
-            verticalArrangement = Arrangement.Bottom,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column {
-                CommonTextField(
-                    value = state.email,
-                    onValueChange = component::changeEmail,
-                    label = stringResource(Res.string.email),
-                    icon = if (state.email.isBlank()) null else vectorResource(
-                        Res.drawable.cancel
-                    ),
-                    onIconClick = component::onEmailDeleteClick,
-                    error = state.emailError?.getString(context)
-                )
+        Image(
+            painter = painterResource(
+                resource = Res.drawable.placeholder
+            ),
+            contentDescription = "",
+            modifier = Modifier.weight(1f)
+        )
 
-                CommonTextField(
-                    value = state.password,
-                    onValueChange = component::changePassword,
-                    label = stringResource(Res.string.password),
-                    icon = if (state.password.isBlank()) null
-                    else if (state.showPassword) vectorResource(Res.drawable.eye_off)
-                    else vectorResource(Res.drawable.eye_show),
-                    onIconClick = component::onShowPasswordClick,
-                    visualTransformation = if (!state.showPassword) PasswordVisualTransformation() else null,
 
-                    error = state.passwordError?.getString(context)
-                )
+        CommonTextField(
+            value = state.email,
+            onValueChange = component::changeEmail,
+            label = stringResource(Res.string.email),
+            icon = if (state.email.isBlank()) null
+            else vectorResource(Res.drawable.cancel),
+            onIconClick = component::onEmailDeleteClick,
+            error = state.emailError?.getString(context)
+        )
 
-                CommonTextField(
-                    value = state.confirmPassword,
-                    onValueChange = component::changeConfirmPassword,
-                    label = stringResource(Res.string.confirm_password),
-                    icon = if (state.confirmPassword.isBlank()) null
-                    else if (state.showConfirmPassword) vectorResource(Res.drawable.eye_off)
-                    else vectorResource(Res.drawable.eye_show),
-                    onIconClick = component::onShowConfirmPasswordClick,
-                    visualTransformation = if (!state.showConfirmPassword) PasswordVisualTransformation() else null,
-                    error = state.confirmPasswordError?.getString(context)
-                )
-            }
+        CommonTextField(
+            value = state.password,
+            onValueChange = component::changePassword,
+            label = stringResource(Res.string.password),
+            icon = if (state.password.isBlank()) null
+            else if (state.showPassword) vectorResource(Res.drawable.eye_off)
+            else vectorResource(Res.drawable.eye_show),
+            onIconClick = component::onShowPasswordClick,
+            visualTransformation = if (!state.showPassword) PasswordVisualTransformation() else null,
 
-            Spacer(modifier = Modifier.height(20.dp))
+            error = state.passwordError?.getString(context)
+        )
 
-            CommonButton(
-                onClick = { component.onRegister(state.email, state.password) },
-                text = stringResource(Res.string.sign_up),
-                enable = state.isButtonActive
-            )
+        CommonTextField(
+            value = state.confirmPassword,
+            onValueChange = component::changeConfirmPassword,
+            label = stringResource(Res.string.confirm_password),
+            icon = if (state.confirmPassword.isBlank()) null
+            else if (state.showConfirmPassword) vectorResource(Res.drawable.eye_off)
+            else vectorResource(Res.drawable.eye_show),
+            onIconClick = component::onShowConfirmPasswordClick,
+            visualTransformation = if (!state.showConfirmPassword)
+                PasswordVisualTransformation()
+            else null,
+            error = state.confirmPasswordError?.getString(context)
+        )
+        Spacer(modifier = Modifier.height(20.dp))
 
-            Spacer(modifier = Modifier.height(24.dp))
-        }
+        CommonButton(
+            onClick = { component.onRegister(state.email, state.password) },
+            text = stringResource(Res.string.sign_up),
+            enable = state.isButtonActive
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }
 
@@ -154,11 +137,11 @@ class RegisterUi : RegisterComponent {
         TODO("Not yet implemented")
     }
 
-    override val state = MutableValue(RegisterStore.State())
+    override val state = MutableValue(RegisterComponent.State())
 
     @Preview(showBackground = true, showSystemUi = true)
     @Composable
     fun PreviewRegisterUi() {
-        //  RegisterUi(this)
+        RegisterUi(this)
     }
 }

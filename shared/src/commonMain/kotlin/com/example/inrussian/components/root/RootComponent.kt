@@ -43,7 +43,8 @@ class DefaultRootComponent(
     private val navigation = StackNavigation<Configuration>()
 
     private val initial: Configuration =
-        userConfigStorage.get() ?: Configuration.Auth
+        if (userConfigStorage.getToken() != null) userConfigStorage.get()
+            ?: Configuration.Auth else Configuration.Auth
 
     override val stack: Value<ChildStack<*, RootComponent.Child>> =
         childStack(
@@ -87,9 +88,11 @@ class DefaultRootComponent(
             is AuthOutput.NavigateToOnboarding -> {
                 navigateTo(Configuration.Onboarding, RootIntent.ShowOnboarding)
             }
+
             AuthOutput.NavigateToMain -> {
                 navigateTo(Configuration.Main, RootIntent.ShowMain)
             }
+
             AuthOutput.NavigateToLogin -> {
                 navigateTo(Configuration.Auth, RootIntent.ShowAuth)
             }
@@ -101,6 +104,7 @@ class DefaultRootComponent(
             is OnboardingOutput.NavigateToMain -> {
                 navigateTo(Configuration.Main, RootIntent.ShowMain)
             }
+
             OnboardingOutput.Back -> {
                 navigateTo(Configuration.Auth, RootIntent.ShowAuth)
             }
@@ -112,6 +116,7 @@ class DefaultRootComponent(
             is MainOutput.NavigateToAuth -> {
                 navigateTo(Configuration.Auth, RootIntent.ShowAuth)
             }
+
             is MainOutput.NavigateToOnboarding -> {
                 navigateTo(Configuration.Onboarding, RootIntent.ShowOnboarding)
             }

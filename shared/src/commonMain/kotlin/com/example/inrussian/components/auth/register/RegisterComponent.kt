@@ -1,16 +1,35 @@
 package com.example.inrussian.components.auth.register
 
 import com.arkivanov.decompose.ComponentContext
+import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.mvikotlin.extensions.coroutines.labels
 import com.example.inrussian.stores.auth.register.RegisterStore
 import com.example.inrussian.stores.auth.register.RegisterStore.Intent
 import com.example.inrussian.utils.asValue
 import com.example.inrussian.utils.componentCoroutineScope
+import dev.icerock.moko.resources.StringResource
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 
 interface RegisterComponent {
+    data class State(
+        val email: String = "",
+        val emailError: StringResource? = null,
+        val password: String = "",
+        val showPassword: Boolean = false,
+        val passwordError: StringResource? = null,
+        val confirmPassword: String = "",
+        val showConfirmPassword: Boolean = false,
+        val confirmPasswordError: StringResource? = null,
+    ) {
+        val isButtonActive: Boolean
+            get() = email.isNotBlank() && emailError == null &&
+                    password.isNotBlank() && passwordError == null &&
+                    confirmPassword.isNotBlank() && confirmPasswordError == null &&
+                    password == confirmPassword
+    }
+
     fun onRegister(email: String, password: String)
     fun onBackClicked()
     fun changeEmail(email: String)
@@ -19,7 +38,7 @@ interface RegisterComponent {
     fun onShowPasswordClick()
     fun onShowConfirmPasswordClick()
     fun onEmailDeleteClick()
-    val state: Value<RegisterStore.State>
+    val state: Value<State>
 }
 
 sealed class RegisterOutput {
@@ -33,7 +52,9 @@ class DefaultRegisterComponent(
     private val store: RegisterStore,
 ) : RegisterComponent, ComponentContext by componentContext {
     @OptIn(ExperimentalCoroutinesApi::class)
-    override val state = store.asValue()
+    override var state: MutableValue<RegisterComponent.State> =
+        MutableValue(RegisterComponent.State())
+
     val scope = componentCoroutineScope()
 
     init {
@@ -48,6 +69,7 @@ class DefaultRegisterComponent(
     }
 
     override fun onRegister(email: String, password: String) {
+        store.accept(Intent.UpdateRegister(state.value))
         store.accept(Intent.SignUpClick)
     }
 
@@ -56,26 +78,26 @@ class DefaultRegisterComponent(
     }
 
     override fun changeEmail(email: String) {
-        store.accept(Intent.EmailChange(email))
+        state.value = state.value.copy(email = email)
     }
 
     override fun changePassword(password: String) {
-        store.accept(Intent.PasswordChange(password))
+        state.value = state.value.copy(password = password)
     }
 
     override fun changeConfirmPassword(confirmPassword: String) {
-        store.accept(Intent.ConfirmPasswordChange(confirmPassword))
+        state.value = state.value.copy(confirmPassword = confirmPassword)
     }
 
     override fun onShowPasswordClick() {
-        store.accept(Intent.PasswordImageClick)
+        state.value = state.value.copy(showPassword = !state.value.showPassword)
     }
 
     override fun onShowConfirmPasswordClick() {
-        store.accept(Intent.ConfirmPasswordImageClick)
+        state.value = state.value.copy(showConfirmPassword = !state.value.showConfirmPassword)
     }
 
     override fun onEmailDeleteClick() {
-        store.accept(Intent.EmailImageClick)
+        state.value = state.value.copy(email = "")
     }
 }

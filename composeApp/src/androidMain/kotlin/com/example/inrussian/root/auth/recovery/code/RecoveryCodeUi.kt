@@ -29,8 +29,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.example.inrussian.components.auth.passwordRecovery.enterRecoveryCode.EnterRecoveryCodeComponent
-import com.example.inrussian.ui.theme.CommonButton
-import com.example.inrussian.ui.theme.CommonTextField
+import com.example.inrussian.ui.theme.components.CommonButton
+import com.example.inrussian.ui.theme.components.CommonTextField
 import com.example.inrussian.ui.theme.DarkGrey100
 import com.example.inrussian.ui.theme.LightBlue
 import com.example.inrussian.ui.theme.LightGrey

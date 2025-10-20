@@ -3,6 +3,7 @@ package com.example.inrussian
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import com.arkivanov.decompose.defaultComponentContext
 import com.example.inrussian.root.root.RootComponentUi
 import com.example.inrussian.di.SharedDI
@@ -20,6 +21,7 @@ class MainActivity : ComponentActivity() {
 
         SharedDI.start(platformModule)
 
+        enableEdgeToEdge()
         val componentContext = defaultComponentContext()
         val rootComponent = SharedDI.createRoot(componentContext)
 

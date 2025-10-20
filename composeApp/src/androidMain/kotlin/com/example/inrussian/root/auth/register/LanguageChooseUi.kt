@@ -47,7 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.example.inrussian.components.onboarding.language.LanguageComponent
-import com.example.inrussian.ui.theme.ContinueButton
+import com.example.inrussian.ui.theme.components.ContinueButton
 import com.example.inrussian.ui.theme.LightBlue
 import com.example.inrussian.ui.theme.Orange
 import inrussian.composeapp.generated.resources.Res

@@ -20,20 +20,7 @@ import com.example.inrussian.stores.auth.register.RegisterStore.Intent
 import com.example.inrussian.stores.auth.register.RegisterStore.Label
 import com.example.inrussian.stores.auth.register.RegisterStore.Msg
 import com.example.inrussian.stores.auth.register.RegisterStore.Msg.Confirm
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.ConfirmPasswordChanged
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.ConfirmPasswordTransform
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.DeleteEmail
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.EmailChanged
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.EmailError
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.FinishLoading
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.Loading
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.PasswordChanged
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.PasswordError
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.PasswordTransform
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.UpdateCitizenship
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.UpdateEducation
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.UpdateLanguage
-import com.example.inrussian.stores.auth.register.RegisterStore.Msg.UpdatePersonalData
+import com.example.inrussian.stores.auth.register.RegisterStore.Msg.*
 import com.example.inrussian.stores.auth.register.RegisterStore.State
 import com.example.inrussian.utils.ErrorDecoder
 import kotlinx.coroutines.delay
@@ -77,78 +64,32 @@ class RegisterStoreFactory(
                     Intent.SignUpClick -> {
                         scope.launch {
                             val state = state()
-                            
+
                             try {
-                                dispatch(Loading)
-                                validator.validateEmail(state.email)
-                                validator.validatePassword(state.password)
-                                validator.validateConfirmPassword(
-                                    state.password, state.confirmPassword
-                                )
-                                Logger.d { "start response" }
-                                
-                                val response = authRepository.login(
-                                    LoginModel(
-                                        email = state.email, password = state.password
+                                dispatch(Msg.Loading)
+                                state.registerState?.let {
+                                    validator.validateEmail(state.registerState.email)
+                                    validator.validatePassword(state.registerState.password)
+                                    validator.validateConfirmPassword(
+                                        state.registerState.password,
+                                        state.registerState.confirmPassword
                                     )
-                                )
-                                
-                                
-                            } catch (e: ErrorType) {
-                                if (e is RegisterError) {
-                                    when (e) {
-                                        ErrorType.InvalidEmail -> dispatch(
-                                            EmailError(
-                                                errorDecoder.decode(
-                                                    e
-                                                )
-                                            )
+                                    Logger.d { "start response" }
+
+                                    val response = authRepository.login(
+                                        LoginModel(
+                                            email = state.registerState.email,
+                                            password = state.registerState.password
                                         )
-
-                                        ErrorType.EmailExist -> dispatch(
-                                            EmailError(
-                                                errorDecoder.decode(
-                                                    e
-                                                )
-                                            )
-                                        )
-
-                                        ErrorType.InvalidPassword -> dispatch(
-                                            PasswordError(
-                                                errorDecoder.decode(
-                                                    e
-                                                )
-                                            )
-                                        )
-
-                                        ErrorType.UnAuthorize -> dispatch(
-                                            PasswordError(
-                                                errorDecoder.decode(
-                                                    e
-                                                )
-                                            )
-                                        )
-
-
-                                    }
+                                    )
                                 }
-                            } catch (e: Exception) {
-                                publish(Label.SubmittedSuccessfully)
+
+                            } catch (e: ErrorType) {
+
                             }
                         }
                     }
 
-                    is Intent.EmailChange -> dispatch(EmailChanged(intent.email))
-                    Intent.EmailImageClick -> dispatch(EmailChanged(""))
-                    is Intent.PasswordChange -> dispatch(
-                        PasswordChanged(
-                            intent.password
-                        )
-                    )
-
-                    Intent.PasswordImageClick -> dispatch(PasswordTransform)
-                    is Intent.ConfirmPasswordChange -> dispatch(ConfirmPasswordChanged(intent.password))
-                    Intent.ConfirmPasswordImageClick -> dispatch(ConfirmPasswordTransform)
                     is Intent.UpdateCitizenship -> {
                         dispatch(UpdateCitizenship(intent.state))
                     }
@@ -159,11 +100,12 @@ class RegisterStoreFactory(
                             val state = state()
 
                             try {
+
                                 val token = authRepository.register(
                                     RegisterModel(
-                                        email = state.email,
-                                        password = state.password,
-                                        phone = state.personalDataState?.phoneNumber ?: "",
+                                        email = state.registerState?.email ?: "",
+                                        password = state.registerState?.password ?: "",
+                                        phone = state.personalDataState?.phoneNumber,
                                         systemLanguage = SystemLanguage.valueOf(
                                             state.languageState?.selectedLanguage ?: "RUSSIAN"
                                         )
@@ -171,9 +113,9 @@ class RegisterStoreFactory(
                                 )
                                 authRepository.setToken(token.accessToken)
                                 authRepository.saveRefreshToken(token.refreshToken)
-                                
+
                                 delay(500)
-                                
+
                                 Logger.d { "start response: " }
                                 val newUser = UserProfile(
                                     surname = state.personalDataState?.surname ?: "",
@@ -196,7 +138,7 @@ class RegisterStoreFactory(
                                     kindOfActivity = state.educationState?.kindOfActivity,
                                     education = state.educationState?.education,
                                     purposeOfRegister = state.educationState?.purposeOfRegistration,
-                                    email = state.email
+                                    email = state.registerState?.email ?: ""
                                 )
                                 Logger.d { newUser.toString() }
                                 Logger.d {
@@ -204,38 +146,11 @@ class RegisterStoreFactory(
                                         newUser
                                     ).toString()
                                 }
-                                
+
                                 publish(Label.SubmittedSuccessfully)
 
                             } catch (e: ErrorType) {
                                 Logger.d { "error: $e" }
-                                if (e is RegisterError) {
-                                    when (e) {
-                                        ErrorType.InvalidEmail -> dispatch(
-                                            EmailError(
-                                                errorDecoder.decode(
-                                                    e
-                                                )
-                                            )
-                                        )
-
-                                        ErrorType.InvalidPassword -> dispatch(
-                                            PasswordError(
-                                                errorDecoder.decode(
-                                                    e
-                                                )
-                                            )
-                                        )
-
-                                        ErrorType.UnAuthorize -> dispatch(
-                                            PasswordError(
-                                                errorDecoder.decode(
-                                                    e
-                                                )
-                                            )
-                                        )
-                                    }
-                                }
                             } catch (e: Exception) {
                                 Logger.d { e.message.toString() }
                             }
@@ -247,6 +162,8 @@ class RegisterStoreFactory(
                         Logger.d { "UpdatePersonalData : ${intent.state}" }
                         dispatch(UpdatePersonalData(intent.state))
                     }
+
+                    is Intent.UpdateRegister -> dispatch(UpdateRegister(intent.state))
                 }
             }
         }
@@ -257,51 +174,30 @@ class RegisterStoreFactory(
     private object ReducerImpl : Reducer<State, Msg> {
         override fun State.reduce(msg: Msg): State = when (msg) {
             Confirm -> copy(loading = true)
-            is EmailChanged -> copy(
-                email = msg.email,
-                emailError = null,
-            )
-
-            is EmailError -> copy(emailError = msg.messageId)
-            Loading -> copy(
-                loading = true, emailError = null, passwordError = null,
-            )
-
-            is PasswordChanged -> copy(
-                password = msg.password,
-                passwordError = null,
-            )
-
-            is PasswordError -> copy(passwordError = msg.messageId)
-
-            PasswordTransform -> copy(showPassword = !showPassword)
-            DeleteEmail -> copy(email = "")
-            FinishLoading -> copy(loading = false)
-            is ConfirmPasswordChanged -> copy(confirmPassword = msg.password)
-            is Msg.ConfirmPasswordError -> copy(confirmPasswordError = msg.messageId)
-            ConfirmPasswordTransform -> copy(showConfirmPassword = !showConfirmPassword)
             is UpdateCitizenship -> copy(citizenshipState = msg.state)
             is UpdateEducation -> copy(educationState = msg.state)
             is UpdateLanguage -> copy(languageState = msg.state)
             is UpdatePersonalData -> copy(personalDataState = msg.state)
+            Loading -> copy(loading = false)
+            is UpdateRegister -> copy(registerState = msg.state)
         }
     }
-    
+
     private companion object {
-        
+
         @OptIn(ExperimentalTime::class)
         fun parseToIso(input: String): String {
             val parts = input.split("-")
             require(parts.size == 3) { "Неверный формат даты: $input" }
-            
+
             val day = parts[0].toInt()
             val month = parts[1].toInt()
             val year = parts[2].toInt()
-            
+
             val localDate = LocalDate(year, month, day)
-            
+
             val instant = localDate.atStartOfDayIn(TimeZone.UTC)
-            
+
             return instant.toString()
         }
     }

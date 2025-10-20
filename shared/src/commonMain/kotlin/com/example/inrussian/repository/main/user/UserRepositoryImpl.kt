@@ -30,7 +30,6 @@ class UserRepositoryImpl(
     }
 
 
-
     override suspend fun updateProfile(profile: UserProfileModel) {
         api.profilesUserIdPut(profile.userId, profile.toUpdateUserProfileRequest())
             .errorHandle()
@@ -47,28 +46,28 @@ fun UserProfile.toCreateUserProfileRequest(): CreateUserProfileRequest {
         surname = this.surname,
         name = this.name,
         gender = when (this.gender) {
-            org.openapitools.client.models.UserProfileModel.Gender.MALE -> CreateUserProfileRequest.Gender.MALE
-            org.openapitools.client.models.UserProfileModel.Gender.FEMALE -> CreateUserProfileRequest.Gender.FEMALE
+            UserProfileModel.Gender.MALE -> CreateUserProfileRequest.Gender.MALE
+            UserProfileModel.Gender.FEMALE -> CreateUserProfileRequest.Gender.FEMALE
         },
         dob = this.dob,
         dor = this.dor,
         patronymic = this.patronymic,
-        citizenship = this.citizenship?.firstOrNull() as String?,
+        citizenship = this.citizenship?.firstOrNull(),
         nationality = this.nationality,
         countryOfResidence = this.countryOfResidence,
         cityOfResidence = this.cityOfResidence,
         countryDuringEducation = this.countryDuringEducation,
         periodSpent = this.periodSpent?.let {
             when (it) {
-                org.openapitools.client.models.UserProfileModel.PeriodSpent.MONTH_MINUS -> CreateUserProfileRequest.PeriodSpent.MONTH_MINUS
-                org.openapitools.client.models.UserProfileModel.PeriodSpent.MONTH_SIX_MONTHS_MINUS -> CreateUserProfileRequest.PeriodSpent.MONTH_SIX_MONTHS_MINUS
-                org.openapitools.client.models.UserProfileModel.PeriodSpent.SIX_MONTHS -> CreateUserProfileRequest.PeriodSpent.SIX_MONTHS
-                org.openapitools.client.models.UserProfileModel.PeriodSpent.YEAR_MINUS -> CreateUserProfileRequest.PeriodSpent.YEAR_MINUS
-                org.openapitools.client.models.UserProfileModel.PeriodSpent.YEAR_YEAR_PLUS -> CreateUserProfileRequest.PeriodSpent.YEAR_YEAR_PLUS
-                org.openapitools.client.models.UserProfileModel.PeriodSpent.YEAR_PLUS -> CreateUserProfileRequest.PeriodSpent.YEAR_PLUS
-                org.openapitools.client.models.UserProfileModel.PeriodSpent.FIVE_YEAR_PLUS -> CreateUserProfileRequest.PeriodSpent.FIVE_YEAR_PLUS
-                org.openapitools.client.models.UserProfileModel.PeriodSpent.FIVE_YEARS_PLUS -> CreateUserProfileRequest.PeriodSpent.FIVE_YEARS_PLUS
-                org.openapitools.client.models.UserProfileModel.PeriodSpent.NEVER -> CreateUserProfileRequest.PeriodSpent.NEVER
+                UserProfileModel.PeriodSpent.MONTH_MINUS -> CreateUserProfileRequest.PeriodSpent.MONTH_MINUS
+                UserProfileModel.PeriodSpent.MONTH_SIX_MONTHS_MINUS -> CreateUserProfileRequest.PeriodSpent.MONTH_SIX_MONTHS_MINUS
+                UserProfileModel.PeriodSpent.SIX_MONTHS -> CreateUserProfileRequest.PeriodSpent.SIX_MONTHS
+                UserProfileModel.PeriodSpent.YEAR_MINUS -> CreateUserProfileRequest.PeriodSpent.YEAR_MINUS
+                UserProfileModel.PeriodSpent.YEAR_YEAR_PLUS -> CreateUserProfileRequest.PeriodSpent.YEAR_YEAR_PLUS
+                UserProfileModel.PeriodSpent.YEAR_PLUS -> CreateUserProfileRequest.PeriodSpent.YEAR_PLUS
+                UserProfileModel.PeriodSpent.FIVE_YEAR_PLUS -> CreateUserProfileRequest.PeriodSpent.FIVE_YEAR_PLUS
+                UserProfileModel.PeriodSpent.FIVE_YEARS_PLUS -> CreateUserProfileRequest.PeriodSpent.FIVE_YEARS_PLUS
+                UserProfileModel.PeriodSpent.NEVER -> CreateUserProfileRequest.PeriodSpent.NEVER
             }
         },
         kindOfActivity = this.kindOfActivity,

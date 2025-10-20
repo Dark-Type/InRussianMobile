@@ -21,9 +21,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.example.inrussian.components.auth.login.LoginComponent
-import com.example.inrussian.ui.theme.BackButton
-import com.example.inrussian.ui.theme.CommonButton
-import com.example.inrussian.ui.theme.CommonTextField
+import com.example.inrussian.ui.theme.components.BackButton
+import com.example.inrussian.ui.theme.components.CommonButton
+import com.example.inrussian.ui.theme.components.CommonTextField
 import inrussian.composeapp.generated.resources.Res
 import inrussian.composeapp.generated.resources.cancel
 import inrussian.composeapp.generated.resources.email

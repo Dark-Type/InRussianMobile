@@ -18,7 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.inrussian.components.onboarding.confirmation.ConfirmationComponent
-import com.example.inrussian.ui.theme.CommonButton
+import com.example.inrussian.ui.theme.components.CommonButton
 import com.example.inrussian.ui.theme.lightGreen
 import inrussian.composeapp.generated.resources.Res
 import inrussian.composeapp.generated.resources.checkmark_circle

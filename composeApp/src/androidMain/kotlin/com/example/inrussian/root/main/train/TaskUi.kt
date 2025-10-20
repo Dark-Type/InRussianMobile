@@ -26,7 +26,7 @@ package com.example.inrussian.root.main.train
 //import com.example.inrussian.root.main.train.task.TextInputTask
 //import com.example.inrussian.root.main.train.task.TextInputWithVariantTask
 //import com.example.inrussian.ui.theme.Black
-//import com.example.inrussian.ui.theme.CommonButton
+//import com.example.inrussian.ui.theme.components.CommonButton
 //import com.example.inrussian.ui.theme.LightGrey
 //import com.example.inrussian.ui.theme.Orange
 //import inrussian.composeapp.generated.resources.Res

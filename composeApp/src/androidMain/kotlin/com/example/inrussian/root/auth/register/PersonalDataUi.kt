@@ -44,8 +44,8 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.value.MutableValue
 import com.example.inrussian.components.main.profile.Gender
 import com.example.inrussian.components.onboarding.personalData.PersonalDataComponent
-import com.example.inrussian.ui.theme.BackButton
-import com.example.inrussian.ui.theme.ContinueButton
+import com.example.inrussian.ui.theme.components.BackButton
+import com.example.inrussian.ui.theme.components.ContinueButton
 import com.example.inrussian.ui.theme.InRussianTheme
 import com.example.inrussian.ui.theme.LocalExtraColors
 import com.example.inrussian.ui.theme.Orange
@@ -250,7 +250,7 @@ fun InputFormField(
     icon: ImageVector? = null,
     onIconClick: () -> Unit = {},
     onlyRead: Boolean = false,
-    isRequired: Boolean = false
+    isRequired: Boolean = false,
 ) {
     val currentColors = LocalExtraColors.current
     OutlinedTextField(
@@ -276,7 +276,8 @@ fun InputFormField(
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = White.copy(alpha = 0f),
             unfocusedBorderColor = White.copy(alpha = 0f),
-        ))
+        ),
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

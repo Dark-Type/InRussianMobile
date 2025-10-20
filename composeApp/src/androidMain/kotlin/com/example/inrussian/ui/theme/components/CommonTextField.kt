@@ -1,4 +1,4 @@
-package com.example.inrussian.ui.theme
+package com.example.inrussian.ui.theme.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.inrussian.ui.theme.LocalExtraColors
 
 @Composable
 fun CommonTextField(

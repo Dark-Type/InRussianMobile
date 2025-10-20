@@ -23,7 +23,7 @@ fun UserInfo.toUserInfo() = UserModel(
     id = id,
     email = email,
     role = role,
-    phone = phone.toString(),
+    phone = phone,
     systemLanguage = systemLanguage,
     status = status
 )
@@ -31,6 +31,6 @@ fun UserInfo.toUserInfo() = UserModel(
 fun RegisterModel.toRegisterModel() = StudentRegisterRequest(
     email = email,
     password = password,
-    phone = phone.toString(),
+    phone = phone,
     systemLanguage = StudentRegisterRequest.SystemLanguage.valueOf(systemLanguage.toString())
 )

@@ -36,8 +36,8 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.value.MutableValue
 import com.example.inrussian.components.onboarding.citizenship.CitizenshipComponent
 import com.example.inrussian.models.models.auth.PeriodSpent
-import com.example.inrussian.ui.theme.BackButton
-import com.example.inrussian.ui.theme.ContinueButton
+import com.example.inrussian.ui.theme.components.BackButton
+import com.example.inrussian.ui.theme.components.ContinueButton
 import com.example.inrussian.ui.theme.DarkGrey
 import com.example.inrussian.ui.theme.LocalExtraColors
 import com.example.inrussian.ui.theme.Orange

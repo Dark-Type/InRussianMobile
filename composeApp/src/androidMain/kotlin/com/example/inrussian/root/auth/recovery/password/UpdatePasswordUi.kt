@@ -21,8 +21,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.example.inrussian.components.auth.passwordRecovery.updatePassword.UpdatePasswordComponent
-import com.example.inrussian.ui.theme.CommonButton
-import com.example.inrussian.ui.theme.CommonTextField
+import com.example.inrussian.ui.theme.components.CommonButton
+import com.example.inrussian.ui.theme.components.CommonTextField
 import inrussian.composeapp.generated.resources.Res
 import inrussian.composeapp.generated.resources.choose_new_password
 import inrussian.composeapp.generated.resources.confirm_password
