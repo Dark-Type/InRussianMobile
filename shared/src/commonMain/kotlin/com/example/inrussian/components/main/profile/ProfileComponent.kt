@@ -22,6 +22,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import org.openapitools.client.models.UserProfileModel
 
 sealed interface ProfileOutput {
     data object NavigateToAuth : ProfileOutput
@@ -89,6 +90,7 @@ class DefaultProfileComponent(
             navigation.pop()
         }
     }
+
     override fun onShowOnboarding() = onOutput(ProfileOutput.NavigateToOnboarding)
     override fun onShowAuth() = onOutput(ProfileOutput.NavigateToAuth)
 
@@ -166,14 +168,21 @@ class DefaultProfileMainComponent(
 
     private val scope = CoroutineScope(Dispatchers.Main.immediate)
 
-    private val _state = MutableValue(ProfileMainState(isLoading = true))
+    private val _state = MutableValue(
+        ProfileMainState(
+            isLoading = true,
+            user = null,
+            profile = null,
+        )
+    )
+
     override val state: Value<ProfileMainState> = _state
 
     init {
         scope.launch {
             userRepository.getProfile()
 
-           combine(
+            combine(
                 userRepository.userFlow,
                 settingsRepository.notificationsEnabled,
                 settingsRepository.theme
@@ -217,6 +226,7 @@ class DefaultProfileMainComponent(
     override fun onNotificationSwitchClick(enable: Boolean) {
         _state.value = state.value.copy(notificationsEnabled = enable)
     }
+
     override fun onShowOnboarding() = onOutput(ProfileOutput.NavigateToOnboarding)
     override fun onShowAuth() = onOutput(ProfileOutput.NavigateToAuth)
 
@@ -242,7 +252,7 @@ interface EditProfileComponent {
     fun updateSurname(value: String)
     fun updateName(value: String)
     fun updatePatronymic(value: String)
-    fun updateGender(value: org.openapitools.client.models.UserProfileModel.Gender)
+    fun updateGender(value: UserProfileModel.Gender)
     fun updateDob(value: String)
     fun updateDor(value: String)
     fun updateEmail(value: String)
@@ -299,22 +309,28 @@ class DefaultEditProfileComponent(
 
     private val scope = componentCoroutineScope()
 
-    private val _state = MutableValue(EditProfileState(isLoading = true))
+    private val _state = MutableValue(
+        EditProfileState(
+            isLoading = true,
+            original = null,
+            workingCopy = null,
+        )
+    )
     override val state: Value<EditProfileState> = _state
 
     init {
         scope.launch {
-           /* val profile = userRepository.userProfileFlow.first()
-            _state.value = EditProfileState(
-                isLoading = false,
-                original = profile,
-                workingCopy = profile,
-                canSave = false
-            )*/
+            /* val profile = userRepository.userProfileFlow.first()
+             _state.value = EditProfileState(
+                 isLoading = false,
+                 original = profile,
+                 workingCopy = profile,
+                 canSave = false
+             )*/
         }
     }
 
-    private fun update(copy: (org.openapitools.client.models.UserProfileModel) -> org.openapitools.client.models.UserProfileModel) {
+    private fun update(copy: (UserProfileModel) -> UserProfileModel) {
         val working = _state.value.workingCopy ?: return
         val newWorking = copy(working)
         val canSave = newWorking != _state.value.original
@@ -329,7 +345,7 @@ class DefaultEditProfileComponent(
     override fun updatePatronymic(value: String) =
         update { it.copy(patronymic = value.ifBlank { null }) }
 
-    override fun updateGender(value: org.openapitools.client.models.UserProfileModel.Gender) {
+    override fun updateGender(value: UserProfileModel.Gender) {
         update { it.copy(gender = value) }
     }
 
@@ -343,7 +359,7 @@ class DefaultEditProfileComponent(
     }
 
     override fun updateCitizenship(value: String) =
-        update { it.copy(citizenship = listOf(value).ifEmpty { null } as String?)}
+        update { it.copy(citizenship = listOf(value).ifEmpty { null } as String?) }
 
     override fun updateNationality(value: String) =
         update { it.copy(nationality = value.ifBlank { null }) }

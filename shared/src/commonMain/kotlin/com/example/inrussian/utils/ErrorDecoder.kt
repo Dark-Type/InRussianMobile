@@ -1,15 +1,7 @@
 package com.example.inrussian.utils
 
 import co.touchlab.kermit.Logger
-import com.example.inrussian.models.ErrorType
-import com.example.inrussian.models.ErrorType.EmailExist
-import com.example.inrussian.models.ErrorType.IncorrectCode
-import com.example.inrussian.models.ErrorType.InvalidConfirmPassword
-import com.example.inrussian.models.ErrorType.InvalidEmail
-import com.example.inrussian.models.ErrorType.InvalidPassword
-import com.example.inrussian.models.ErrorType.InvalidPhone
-import com.example.inrussian.models.ErrorType.OtherErrors
-import com.example.inrussian.models.ErrorType.UnAuthorize
+import com.example.inrussian.domain.models.ErrorType
 import dev.icerock.moko.resources.StringResource
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -26,26 +18,26 @@ object ErrorDecoder {
         }
 
         throw when (error) {
-            "Invalid email or password" -> InvalidEmail
-            "{email.invalid}" -> InvalidEmail
-            "{password.special}" -> InvalidPassword
-            "{password.digit}" -> InvalidPassword
-            "{phone.invalid}" -> InvalidPhone
-            "User with this email already exists" -> EmailExist
-            else -> OtherErrors
+            "Invalid email or password" -> ErrorType.InvalidEmail
+            "{email.invalid}" -> ErrorType.InvalidEmail
+            "{password.special}" -> ErrorType.InvalidPassword
+            "{password.digit}" -> ErrorType.InvalidPassword
+            "{phone.invalid}" -> ErrorType.InvalidPhone
+            "User with this email already exists" -> ErrorType.EmailExist
+            else -> ErrorType.OtherErrors
         }
     }
 
     fun decode(errorType: ErrorType): StringResource {
         return when (errorType) {
-            InvalidConfirmPassword -> SharedRes.strings.invalid_confirm_password
-            InvalidEmail -> SharedRes.strings.invalid_email
-            InvalidPassword -> SharedRes.strings.invalid_password
-            UnAuthorize -> SharedRes.strings.my_string
-            IncorrectCode -> SharedRes.strings.my_string
-            OtherErrors -> SharedRes.strings.my_string
-            InvalidPhone -> SharedRes.strings.invalid_phone
-            EmailExist -> SharedRes.strings.invalid_email
+            ErrorType.InvalidConfirmPassword -> SharedRes.strings.invalid_confirm_password
+            ErrorType.InvalidEmail -> SharedRes.strings.invalid_email
+            ErrorType.InvalidPassword -> SharedRes.strings.invalid_password
+            ErrorType.UnAuthorize -> SharedRes.strings.my_string
+            ErrorType.IncorrectCode -> SharedRes.strings.my_string
+            ErrorType.OtherErrors -> SharedRes.strings.my_string
+            ErrorType.InvalidPhone -> SharedRes.strings.invalid_phone
+            ErrorType.EmailExist -> SharedRes.strings.invalid_email
             ErrorType.InvalidRefreshToken -> TODO()
         }
     }

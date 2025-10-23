@@ -3,6 +3,7 @@ package com.example.inrussian.di
 import com.arkivanov.decompose.ComponentContext
 import com.example.inrussian.components.root.RootComponent
 import com.example.inrussian.di.auth.authModule
+import com.example.inrussian.di.data.dataModule
 import com.example.inrussian.di.main.mainModule
 import org.koin.core.Koin
 import org.koin.core.KoinApplication
@@ -22,9 +23,11 @@ object SharedDI {
                 modules(
                     listOf(
                         authModule,
+                        dataModule,
                         mainModule,
                         storeModule,
                         navigationModule
+
                     ) + platformModules
                 )
             }

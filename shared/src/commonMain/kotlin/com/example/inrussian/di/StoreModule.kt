@@ -9,7 +9,7 @@ import com.example.inrussian.stores.auth.recovery.RecoveryStore
 import com.example.inrussian.stores.auth.recovery.RecoveryStoreFactory
 import com.example.inrussian.stores.auth.register.RegisterStore
 import com.example.inrussian.stores.auth.register.RegisterStoreFactory
-import com.example.inrussian.stores.main.train.TrainStore
+import com.example.inrussian.stores.auth.register.StoreExecutorImpl
 import com.example.inrussian.stores.main.train.TrainStoreFactory
 import com.example.inrussian.stores.root.RootStore
 import com.example.inrussian.stores.root.RootStoreFactory
@@ -45,6 +45,15 @@ val storeModule = module {
     }
 
     single<RegisterStore> {
-        RegisterStoreFactory(get(), get(), get(),get(),get()).create()
+        RegisterStoreFactory(get(), get()).create()
+    }
+
+    single<StoreExecutorImpl> {
+        StoreExecutorImpl(
+            get(),
+            get(),
+            get(),
+            get()
+        )
     }
 }

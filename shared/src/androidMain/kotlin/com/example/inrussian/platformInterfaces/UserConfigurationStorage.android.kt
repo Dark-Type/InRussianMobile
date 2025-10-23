@@ -2,12 +2,13 @@ package com.example.inrussian.platformInterfaces
 import android.content.Context
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.edit
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
-import com.example.inrussian.navigation.configurations.Configuration
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKey
 import com.example.inrussian.components.main.profile.AppTheme
+import com.example.inrussian.domain.models.models.auth.Tokens
+import com.example.inrussian.navigation.configurations.Configuration
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
@@ -24,6 +25,9 @@ class UserConfigurationStorageImpl(private val context: Context) : UserConfigura
     // --------------------------
     // App configuration (DataStore)
     // --------------------------
+
+
+
     override fun save(configuration: Configuration) {
         runBlocking {
             context.dataStore.edit { prefs: MutablePreferences ->
@@ -46,6 +50,14 @@ class UserConfigurationStorageImpl(private val context: Context) : UserConfigura
                 else -> null
             }
         }
+    }
+
+    override suspend fun getTokens(): Tokens? {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun setTokens(tokens: Tokens) {
+        TODO("Not yet implemented")
     }
 
     // --------------------------
@@ -111,23 +123,19 @@ class UserConfigurationStorageImpl(private val context: Context) : UserConfigura
             EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
         )
 
-    override fun saveCreds(creds: Creds) {
+    override fun setCredentials(credentials: Credentials) {
         val prefs = getEncryptedPrefs(context)
-        when (creds) {
-            is Creds.Email -> prefs.edit().putString("user_email", creds.email).apply()
-            is Creds.Password -> prefs.edit().putString("user_password", creds.password).apply()
-        }
+        prefs.edit()
+            .putString("email", credentials.email)
+            .putString("password", credentials.password)
+            .apply()
     }
 
-    override fun getCreds(): Creds? {
+    override fun getCredentials(): Credentials? {
         val prefs = getEncryptedPrefs(context)
-        val emailVal = prefs.getString("user_email", null)
-        val passwordVal = prefs.getString("user_password", null)
-        return when {
-            emailVal != null -> Creds.Email(emailVal)
-            passwordVal != null -> Creds.Password(passwordVal)
-            else -> null
-        }
+        val email = prefs.getString("email", null)
+        val password = prefs.getString("password", null)
+        return if (email != null && password != null) Credentials(email, password) else null
     }
 
     override fun deleteCreds() {

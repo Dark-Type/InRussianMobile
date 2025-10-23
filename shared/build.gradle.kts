@@ -1,4 +1,4 @@
-import org.gradle.kotlin.dsl.invoke
+
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -7,7 +7,8 @@ plugins {
     alias(libs.plugins.androidLibrary)
     alias(libs.plugins.kotlinSerialization)
     id("dev.icerock.mobile.multiplatform-resources")
-
+    id("com.google.devtools.ksp") version "2.2.20-2.0.3"
+    id("de.jensklingenberg.ktorfit") version "2.6.4"
 }
 
 
@@ -31,7 +32,7 @@ kotlin {
         .forEach { iosTarget ->
             iosTarget.binaries.framework {
                 baseName = "Shared"
-
+                export(libs.ktorfit.lib)
                 export(libs.decompose)
                 export(libs.essenty.lifecycle)
                 export(libs.ktor.client.darwin)
@@ -43,9 +44,9 @@ kotlin {
     sourceSets {
         val commonMain by getting {
             dependencies {
+                implementation(libs.ktorfit.lib)
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.kotlinx.serialization.core)
-                api(libs.ktor.client.serialization)
                 api(libs.resources)
                 api(libs.kotlinx.datetime)
                 api(libs.decompose)
@@ -59,7 +60,11 @@ kotlin {
                 implementation(libs.mvikotlin.coroutines)
                 implementation(libs.koin.core)
                 implementation(libs.kotlinx.serialization.json)
+
+                implementation(libs.ktor.client.auth)
+                implementation(libs.ktor.client.loggin)
                 implementation(libs.ktor.client.core)
+                api(libs.ktor.client.serialization)
                 implementation(libs.ktor.client.content.negotiation)
                 implementation(libs.ktor.serialization.kotlinx.json)
             }
@@ -67,7 +72,7 @@ kotlin {
         val androidMain by getting {
             dependencies {
                 implementation(libs.androidx.security.crypto)
-                implementation("androidx.datastore:datastore-preferences:1.0.0")
+                implementation(libs.androidx.datastore.preferences)
             }
         }
         val iosMain by getting {

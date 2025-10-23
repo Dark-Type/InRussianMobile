@@ -1,11 +1,11 @@
 package com.example.inrussian.repository.main.train
 
 
-import com.example.inrussian.models.models.task.TaskModel
-import com.example.inrussian.models.models.task.body.FullTaskModel
+import com.example.inrussian.components.main.train.FullTaskModel
+import com.example.inrussian.domain.models.models.task.TaskModel
+import kotlinx.serialization.Serializable
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
-import kotlinx.serialization.Serializable
 
 @Serializable
 data class UserCourseEnrollmentItem(

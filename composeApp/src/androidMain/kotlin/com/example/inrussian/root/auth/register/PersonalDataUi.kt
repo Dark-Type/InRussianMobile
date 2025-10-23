@@ -44,11 +44,11 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.value.MutableValue
 import com.example.inrussian.components.main.profile.Gender
 import com.example.inrussian.components.onboarding.personalData.PersonalDataComponent
-import com.example.inrussian.ui.theme.components.BackButton
-import com.example.inrussian.ui.theme.components.ContinueButton
 import com.example.inrussian.ui.theme.InRussianTheme
 import com.example.inrussian.ui.theme.LocalExtraColors
 import com.example.inrussian.ui.theme.Orange
+import com.example.inrussian.ui.theme.components.BackButton
+import com.example.inrussian.ui.theme.components.ContinueButton
 import inrussian.composeapp.generated.resources.Res
 import inrussian.composeapp.generated.resources.calendar
 import inrussian.composeapp.generated.resources.dob
@@ -71,7 +71,7 @@ fun PersonaDataUi(component: PersonalDataComponent) {
     val currentColors = LocalExtraColors.current
     val context = LocalContext.current
     Box {
-        
+
         Column(
             Modifier
                 .background(currentColors.secondaryBackground)
@@ -85,21 +85,21 @@ fun PersonaDataUi(component: PersonalDataComponent) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 BackButton(true, component::onBack)
-                
+
                 Text(
                     stringResource(Res.string.personal_data),
                     style = MaterialTheme.typography.titleLarge,
                     color = currentColors.fontCaptive,
                     textAlign = TextAlign.Center
                 )
-                
+
                 ContinueButton(state.isEnableContinueButton, component::onNext)
             }
             Box(
                 Modifier
                     .weight(0.8f)
                     .fillMaxWidth(),
-                
+
                 ) {
                 Icon(
                     vectorResource(Res.drawable.profile),
@@ -134,7 +134,7 @@ fun PersonaDataUi(component: PersonalDataComponent) {
                     stringResource(Res.string.first_name),
                     isRequired = true
                 )
-                
+
                 HorizontalDivider(
                     Modifier.padding(horizontal = 16.dp),
                     color = currentColors.stroke
@@ -149,7 +149,7 @@ fun PersonaDataUi(component: PersonalDataComponent) {
                     color = currentColors.stroke
                 )
                 var expanded by remember { mutableStateOf(state.isGenderOpen) }
-                
+
                 Row(
                     Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
@@ -161,7 +161,7 @@ fun PersonaDataUi(component: PersonalDataComponent) {
                         Modifier.weight(1f),
                         isRequired = true
                     )
-                    
+
                     Box {
                         IconButton(onClick = { expanded = true }) {
                             Icon(
@@ -237,7 +237,7 @@ fun PersonaDataUi(component: PersonalDataComponent) {
         }
         DataPickerSimple(state.showDataPicker, component::onDataChange)
     }
-    
+
 }
 
 
@@ -288,11 +288,11 @@ fun DataPickerSimple(showDataPicker: Boolean, onSelect: (String) -> Unit) {
     val year = calendar.get(Calendar.YEAR)
     val month = calendar.get(Calendar.MONTH)
     val day = calendar.get(Calendar.DAY_OF_MONTH)
-    
+
     calendar.time = Date()
-    
+
     var date by remember { mutableStateOf("") }
-    
+
     val datePicker = remember {
         DatePickerDialog(
             context,
@@ -304,16 +304,16 @@ fun DataPickerSimple(showDataPicker: Boolean, onSelect: (String) -> Unit) {
             day
         )
     }
-    
+
     LaunchedEffect(showDataPicker) {
         if (showDataPicker)
             datePicker.show()
     }
-    
+
     DisposableEffect(datePicker) {
         onDispose { datePicker.dismiss() }
     }
-    
+
     LaunchedEffect(date) {
         if (date.isNotBlank()) onSelect(date)
     }
@@ -321,7 +321,7 @@ fun DataPickerSimple(showDataPicker: Boolean, onSelect: (String) -> Unit) {
 
 
 class PersonalDataUi() : PersonalDataComponent {
-    
+
     @Preview(showBackground = true, showSystemUi = true)
     @Composable
     fun Preview() {
@@ -329,56 +329,66 @@ class PersonalDataUi() : PersonalDataComponent {
             PersonaDataUi(this)
         }
     }
-    
+
     override fun onNext() {
         TODO("Not yet implemented")
     }
-    
-    override val state = MutableValue(PersonalDataComponent.State(isGenderOpen = true))
+
+    override val state = MutableValue(
+        PersonalDataComponent.State(
+            isGenderOpen = false,
+            name = "",
+            surname = "",
+            patronymic = "",
+            gender = Gender.MALE,
+            birthDate = "",
+            phoneNumber = "",
+            showDataPicker = false
+        )
+    )
+
     override fun changeSurname(surname: String) {
         TODO("Not yet implemented")
     }
-    
+
     override fun changeName(name: String) {
         TODO("Not yet implemented")
     }
-    
+
     override fun changeThirdName(thirdName: String) {
         TODO("Not yet implemented")
     }
-    
+
     override fun changeGender(gender: Gender) {
         TODO("Not yet implemented")
     }
-    
+
     override fun changeDob(dob: String) {
         TODO("Not yet implemented")
     }
-    
+
     override fun changePhone(phone: String) {
         TODO("Not yet implemented")
     }
-    
-    
+
+
     override fun changeGenderChoose(isOpen: Boolean) {
         TODO("Not yet implemented")
     }
-    
+
     override fun openDataPicker() {
         TODO("Not yet implemented")
     }
-    
+
     override fun onDataChange(date: String) {
         TODO("Not yet implemented")
     }
-    
+
     override fun dataPickerMissClick() {
         TODO("Not yet implemented")
     }
-    
+
     override fun onBack() {
         TODO("Not yet implemented")
     }
-    
-    
 }

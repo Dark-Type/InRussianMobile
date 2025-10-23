@@ -1,15 +1,14 @@
 package com.example.inrussian.root.auth.login
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -21,6 +20,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.example.inrussian.components.auth.login.LoginComponent
+import com.example.inrussian.root.auth.components.AuthPlaceholder
+import com.example.inrussian.ui.theme.LocalExtraColors
 import com.example.inrussian.ui.theme.components.BackButton
 import com.example.inrussian.ui.theme.components.CommonButton
 import com.example.inrussian.ui.theme.components.CommonTextField
@@ -31,12 +32,9 @@ import inrussian.composeapp.generated.resources.eye_off
 import inrussian.composeapp.generated.resources.eye_show
 import inrussian.composeapp.generated.resources.forgot_password
 import inrussian.composeapp.generated.resources.password
-import inrussian.composeapp.generated.resources.placeholder
 import inrussian.composeapp.generated.resources.sign_in
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
-import com.example.inrussian.ui.theme.LocalExtraColors
 
 @Composable
 fun LoginUi(component: LoginComponent) {
@@ -49,27 +47,20 @@ fun LoginUi(component: LoginComponent) {
             .fillMaxSize()
             .background(currentColors.baseBackground)
             .padding(horizontal = 16.dp)
+            .imePadding()
     ) {
         Row(modifier = Modifier.padding(top = 48.dp)) {
             BackButton(enable = true, onClick = component::onBackClicked)
         }
 
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-        ) {
-            Image(
-                painter = painterResource(Res.drawable.placeholder),
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize()
-            )
-        }
+        AuthPlaceholder()
 
         Column(
             verticalArrangement = Arrangement.Bottom,
             modifier = Modifier.fillMaxWidth()
         ) {
+            Spacer(modifier = Modifier.height(24.dp))
+
             Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
                 CommonTextField(
                     value = state.email,
@@ -95,7 +86,7 @@ fun LoginUi(component: LoginComponent) {
             Spacer(modifier = Modifier.height(20.dp))
 
             CommonButton(
-                onClick = { component.onLogin(state.email, state.password) },
+                onClick = component::onLogin ,
                 text = stringResource(Res.string.sign_in),
                 enable = state.isButtonActive,
             )

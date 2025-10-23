@@ -6,8 +6,8 @@ import com.arkivanov.mvikotlin.core.store.Store
 import com.arkivanov.mvikotlin.core.store.StoreFactory
 import com.arkivanov.mvikotlin.extensions.coroutines.CoroutineExecutor
 import com.example.inrussian.domain.Validator
-import com.example.inrussian.models.ErrorType
-import com.example.inrussian.models.PasswordRecoveryError
+import com.example.inrussian.domain.models.ErrorType
+import com.example.inrussian.domain.models.PasswordRecoveryError
 import com.example.inrussian.repository.auth.AuthRepository
 import com.example.inrussian.stores.auth.recovery.RecoveryStore.Action
 import com.example.inrussian.stores.auth.recovery.RecoveryStore.Intent
