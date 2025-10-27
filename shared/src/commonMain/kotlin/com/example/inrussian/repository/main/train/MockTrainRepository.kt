@@ -1,6 +1,6 @@
 package com.example.inrussian.repository.main.train
 
-import com.example.inrussian.models.models.task.TaskModel
+import com.example.inrussian.domain.models.models.task.TaskModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.delay

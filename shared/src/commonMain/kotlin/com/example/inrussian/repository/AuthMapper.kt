@@ -1,12 +1,12 @@
 package com.example.inrussian.repository
 
-import com.example.inrussian.models.models.auth.AuthResponseModel
-import com.example.inrussian.models.models.auth.LoginModel
-import com.example.inrussian.models.models.auth.RegisterModel
-import com.example.inrussian.models.models.auth.UserModel
-import org.openapitools.client.models.LoginRequest
-import org.openapitools.client.models.LoginResponse
-import org.openapitools.client.models.StudentRegisterRequest
+import com.example.inrussian.data.client.auth.models.LoginRequest
+import com.example.inrussian.data.client.auth.models.LoginResponse
+import com.example.inrussian.data.client.auth.models.StudentRegisterRequest
+import com.example.inrussian.domain.models.models.auth.AuthResponseModel
+import com.example.inrussian.domain.models.models.auth.LoginModel
+import com.example.inrussian.domain.models.models.auth.RegisterModel
+import com.example.inrussian.domain.models.models.auth.UserModel
 import org.openapitools.client.models.UserInfo
 
 fun LoginModel.toLoginRequest() = LoginRequest(email = email, password = password)
@@ -32,5 +32,5 @@ fun RegisterModel.toRegisterModel() = StudentRegisterRequest(
     email = email,
     password = password,
     phone = phone,
-    systemLanguage = StudentRegisterRequest.SystemLanguage.valueOf(systemLanguage.toString())
+    systemLanguage = systemLanguage.toString()
 )

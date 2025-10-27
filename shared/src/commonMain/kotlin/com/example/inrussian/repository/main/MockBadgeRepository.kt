@@ -21,11 +21,37 @@ class MockBadgeRepository(
             "Новичок",
             iconUrl = "https://example.com/badges/newbie.png",
             badgeType = BadgeType.ACHIEVEMENT,
-            createdAt = Clock.System.now().toString()
+            createdAt = Clock.System.now().toString(),
+            description = "",
+            criteria = null
         ),
-        Badge("b2", "Усердный", iconUrl = "", badgeType = BadgeType.ACHIEVEMENT, createdAt = Clock.System.now().toString()),
-        Badge("b3", "Первые шаги", iconUrl = "", badgeType = BadgeType.THEME_COMPLETION, createdAt = Clock.System.now().toString()),
-        Badge("b4", "Эксперт", iconUrl = "", badgeType = BadgeType.COURSE_COMPLETION, createdAt = Clock.System.now().toString())
+        Badge(
+            "b2",
+            "Усердный",
+            iconUrl = "",
+            badgeType = BadgeType.ACHIEVEMENT,
+            createdAt = Clock.System.now().toString(),
+            description = "",
+            criteria = null
+        ),
+        Badge(
+            "b3",
+            "Первые шаги",
+            iconUrl = "",
+            badgeType = BadgeType.THEME_COMPLETION,
+            createdAt = Clock.System.now().toString(),
+            description = "",
+            criteria = null
+        ),
+        Badge(
+            "b4",
+            "Эксперт",
+            iconUrl = "",
+            badgeType = BadgeType.COURSE_COMPLETION,
+            createdAt = Clock.System.now().toString(),
+            description = "",
+            criteria = null
+        )
     )
 
     override fun badgesForUser(userId: String): Flow<List<Badge>> =

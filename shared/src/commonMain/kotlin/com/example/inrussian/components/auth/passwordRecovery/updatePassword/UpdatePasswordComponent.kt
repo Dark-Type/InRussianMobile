@@ -3,7 +3,6 @@ package com.example.inrussian.components.auth.passwordRecovery.updatePassword
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
-import com.example.inrussian.models.state.UpdatePasswordState
 import com.example.inrussian.repository.auth.AuthRepository
 import com.example.inrussian.stores.auth.recovery.RecoveryStore
 import kotlinx.coroutines.CoroutineScope

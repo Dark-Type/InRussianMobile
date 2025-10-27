@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 interface LoginComponent {
     val state: Value<LoginStore.State>
 
-    fun onLogin(email: String, password: String)
+    fun onLogin()
     fun onForgotPasswordClicked()
     fun onBackClicked()
     fun onShowPasswordClick()
@@ -44,7 +44,7 @@ class DefaultLoginComponent(
         }
     }
 
-    override fun onLogin(email: String, password: String) {
+    override fun onLogin() {
         store.accept(Intent.LoginClick)
     }
 

@@ -6,9 +6,9 @@ import com.arkivanov.mvikotlin.core.store.SimpleBootstrapper
 import com.arkivanov.mvikotlin.core.store.Store
 import com.arkivanov.mvikotlin.core.store.StoreFactory
 import com.arkivanov.mvikotlin.extensions.coroutines.CoroutineExecutor
-import com.example.inrussian.models.ErrorType
-import com.example.inrussian.models.LoginError
-import com.example.inrussian.models.models.auth.LoginModel
+import com.example.inrussian.domain.models.ErrorType
+import com.example.inrussian.domain.models.LoginError
+import com.example.inrussian.domain.models.models.auth.LoginModel
 import com.example.inrussian.repository.auth.AuthRepository
 import com.example.inrussian.utils.ErrorDecoder
 import kotlinx.coroutines.launch
@@ -64,6 +64,7 @@ class LoginStoreFactory(
                                 publish(LoginStore.Label.SubmittedSuccessfully)
 
                             } catch (e: ErrorType) {
+                                Logger.i { e.message.toString() }
                                 if (e is LoginError) {
                                     when (e) {
                                         ErrorType.InvalidEmail -> dispatch(
@@ -95,6 +96,7 @@ class LoginStoreFactory(
 
                             }
                         } catch (e: Throwable) {
+                            Logger.i { e.message.toString() }
                             dispatch(
                                 LoginStore.Msg.EmailError(
                                     SharedRes.strings.invalid_email

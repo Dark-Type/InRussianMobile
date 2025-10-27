@@ -35,12 +35,11 @@ import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.value.MutableValue
 import com.example.inrussian.components.onboarding.citizenship.CitizenshipComponent
-import com.example.inrussian.models.models.auth.PeriodSpent
-import com.example.inrussian.ui.theme.components.BackButton
-import com.example.inrussian.ui.theme.components.ContinueButton
 import com.example.inrussian.ui.theme.DarkGrey
 import com.example.inrussian.ui.theme.LocalExtraColors
 import com.example.inrussian.ui.theme.Orange
+import com.example.inrussian.ui.theme.components.BackButton
+import com.example.inrussian.ui.theme.components.ContinueButton
 import inrussian.composeapp.generated.resources.Res
 import inrussian.composeapp.generated.resources.checkmark_circle
 import inrussian.composeapp.generated.resources.citizenship
@@ -52,7 +51,6 @@ import inrussian.composeapp.generated.resources.nationality
 import inrussian.composeapp.generated.resources.residence_city
 import inrussian.composeapp.generated.resources.residence_country
 import inrussian.composeapp.generated.resources.study_country
-import inrussian.composeapp.generated.resources.time_of_stay
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
@@ -590,15 +588,16 @@ fun CitizenshipDate(component: CitizenshipComponent) {
                 onSelect = { choice -> component.studyCountyChange(choice) },
                 onClear = { component.studyCountyChange("") })
             HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = currentColors.stroke)
-            
-            SingleSelectRow(
+
+            TODO()
+            /*SingleSelectRow(
                 isOpen = state.isTimeOpen,
                 value = state.timeSpentInRussia,
                 options = PeriodSpent.entries.toList(),
                 placeholder = stringResource(Res.string.time_of_stay),
                 onChangeExpanded = component::openTime,
                 onSelect = component::selectTime,
-                onClear = { component.selectTime(null) })
+                onClear = { component.selectTime(null) })*/
         }
     }
 }
@@ -753,7 +752,7 @@ private fun SingleSelectRow(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/*@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SingleSelectRow(
     isOpen: Boolean,
@@ -816,7 +815,7 @@ private fun SingleSelectRow(
             }
         }
     }
-}
+}*/
 
 class CitizenshipDate : CitizenshipComponent {
     
@@ -868,12 +867,16 @@ class CitizenshipDate : CitizenshipComponent {
     override fun deleteCountry(country: String) {
         TODO("Not yet implemented")
     }
-    
-    override fun selectTime(time: PeriodSpent?) {
+
+    override fun selectTime(time: com.example.inrussian.domain.models.models.auth.PeriodSpent?) {
         TODO("Not yet implemented")
     }
-    
-   
+
+    /*  override fun selectTime(time: PeriodSpent?) {
+          TODO("Not yet implemented")
+      }
+      */
+
     override fun deleteNationality(nationality: String) {
         TODO("Not yet implemented")
     }

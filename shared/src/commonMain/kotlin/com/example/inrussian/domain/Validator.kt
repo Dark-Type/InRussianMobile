@@ -1,6 +1,7 @@
 package com.example.inrussian.domain
 
-import com.example.inrussian.models.ErrorType
+import com.example.inrussian.domain.models.ErrorType
+
 
 class Validator {
     fun validatePassword(password: String) {

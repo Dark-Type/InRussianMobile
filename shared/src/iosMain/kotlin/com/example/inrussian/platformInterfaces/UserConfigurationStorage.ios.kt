@@ -64,20 +64,20 @@ class UserConfigurationStorageImpl(
     // --------------------------
 
     @OptIn(ExperimentalForeignApi::class)
-    override fun saveCreds(creds: Creds) {
-        when (creds) {
-            is Creds.Email -> setKeychainValue("user_email", creds.email)
-            is Creds.Password -> setKeychainValue("user_password", creds.password)
+    override fun setCredentials(credentials: Credentials) {
+        when (credentials) {
+            is Credentials.Email -> setKeychainValue("user_email", credentials.email)
+            is Credentials.Password -> setKeychainValue("user_password", credentials.password)
         }
     }
 
     @OptIn(ExperimentalForeignApi::class)
-    override fun getCreds(): Creds? {
+    override fun getCredentials(): Credentials? {
         val email = getKeychainValue("user_email")
         val password = getKeychainValue("user_password")
         return when {
-            email != null -> Creds.Email(email)
-            password != null -> Creds.Password(password)
+            email != null -> Credentials.Email(email)
+            password != null -> Credentials.Password(password)
             else -> null
         }
     }

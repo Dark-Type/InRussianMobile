@@ -5,7 +5,7 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.essenty.lifecycle.Lifecycle
 import com.arkivanov.essenty.lifecycle.doOnDestroy
 import com.example.inrussian.data.client.infrastructure.HttpResponse
-import com.example.inrussian.models.ErrorType.InvalidRefreshToken
+import com.example.inrussian.domain.models.ErrorType
 import com.example.inrussian.platformInterfaces.UserConfigurationStorage
 import com.example.inrussian.repository.auth.AuthRepository
 import io.ktor.client.statement.bodyAsText
@@ -43,9 +43,10 @@ suspend fun <T : Any> HttpResponse<T>.errorHandle(
                     val result = try {
                         authRepository?.refreshToken(refreshToken)!!
                     } catch (e: Throwable) {
-                        throw InvalidRefreshToken
+                        throw ErrorType.InvalidRefreshToken
                     }
-                    authRepository.setToken(result)
+                     TODO()
+                   // authRepository.setToken(result)
                 }
 
             } catch (e: Throwable) {

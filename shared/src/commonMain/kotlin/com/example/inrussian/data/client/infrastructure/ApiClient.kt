@@ -1,11 +1,12 @@
 package com.example.inrussian.data.client.infrastructure
 
 import co.touchlab.kermit.Logger
-import com.example.inrussian.data.client.auth.ApiKeyAuth
-import com.example.inrussian.data.client.auth.Authentication
-import com.example.inrussian.data.client.auth.HttpBasicAuth
-import com.example.inrussian.data.client.auth.HttpBearerAuth
-import com.example.inrussian.data.client.auth.OAuth
+import com.example.inrussian.data.client.auth.models.RefreshTokenRequest
+import com.example.inrussian.data.client.auth1.ApiKeyAuth
+import com.example.inrussian.data.client.auth1.Authentication
+import com.example.inrussian.data.client.auth1.HttpBasicAuth
+import com.example.inrussian.data.client.auth1.HttpBearerAuth
+import com.example.inrussian.data.client.auth1.OAuth
 import com.example.inrussian.data.client.models.RefreshResponseDto
 import com.example.inrussian.platformInterfaces.UserConfigurationStorage
 import io.ktor.client.HttpClient
@@ -33,7 +34,6 @@ import io.ktor.http.encodedPath
 import io.ktor.http.takeFrom
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
-import org.openapitools.client.models.RefreshTokenRequest
 import kotlin.concurrent.Volatile
 
 open class ApiClient(
@@ -72,7 +72,7 @@ open class ApiClient(
     private val authentications: Map<String, Authentication>? = null
 
     companion object {
-        const val BASE_URL: String = "https://hits-playground.ru/api"
+        const val BASE_URL: String = "http://localhost/api"/*"https://hits-playground.ru/api"*/
         val JSON_DEFAULT: Json = Json {
             ignoreUnknownKeys = true
             prettyPrint = true

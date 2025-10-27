@@ -2,13 +2,10 @@ package com.example.inrussian.stores.auth.register
 
 import com.arkivanov.mvikotlin.core.store.Store
 import com.example.inrussian.components.auth.register.RegisterComponent
-import com.example.inrussian.models.ErrorKey
 import com.example.inrussian.components.onboarding.citizenship.CitizenshipComponent
 import com.example.inrussian.components.onboarding.education.EducationComponent
 import com.example.inrussian.components.onboarding.language.LanguageComponent
 import com.example.inrussian.components.onboarding.personalData.PersonalDataComponent
-import dev.icerock.moko.resources.StringResource
-import kotlinx.serialization.Serializable
 
 interface RegisterStore : Store<RegisterStore.Intent, RegisterStore.State, RegisterStore.Label> {
     sealed class Intent {

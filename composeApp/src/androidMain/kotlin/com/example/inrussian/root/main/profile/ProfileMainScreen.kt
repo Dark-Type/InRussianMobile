@@ -25,8 +25,6 @@ import com.example.inrussian.components.main.profile.BadgeType
 import com.example.inrussian.components.main.profile.ProfileMainComponent
 import com.example.inrussian.components.main.profile.ProfileMainState
 import com.example.inrussian.components.main.profile.SystemLanguage
-import com.example.inrussian.components.main.profile.User
-import com.example.inrussian.components.main.profile.UserProfile
 import com.example.inrussian.ui.theme.reallyLightGrey
 import org.openapitools.client.models.UserProfileModel
 
@@ -67,7 +65,7 @@ fun ProfileMainScreen(component: ProfileMainComponent) {
 class ProfileMainScreen : ProfileMainComponent {
     override val state = MutableValue(
         ProfileMainState(
-            user = User(),
+            user = null,
             isLoading = false,
             profile = UserProfileModel(
                 surname = "Иванов",

@@ -29,7 +29,6 @@ import kotlinx.serialization.encoding.*
  * @param phone 
  */
 @Serializable
-
 data class StudentRegisterRequest (
 
     @SerialName(value = "email") @Required val email: kotlin.String,

@@ -6,7 +6,6 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.mvikotlin.extensions.coroutines.labels
 import com.example.inrussian.stores.auth.register.RegisterStore
 import com.example.inrussian.stores.auth.register.RegisterStore.Intent
-import com.example.inrussian.utils.asValue
 import com.example.inrussian.utils.componentCoroutineScope
 import dev.icerock.moko.resources.StringResource
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -30,7 +29,7 @@ interface RegisterComponent {
                     password == confirmPassword
     }
 
-    fun onRegister(email: String, password: String)
+    fun onRegister()
     fun onBackClicked()
     fun changeEmail(email: String)
     fun changePassword(password: String)
@@ -68,7 +67,7 @@ class DefaultRegisterComponent(
         }
     }
 
-    override fun onRegister(email: String, password: String) {
+    override fun onRegister() {
         store.accept(Intent.UpdateRegister(state.value))
         store.accept(Intent.SignUpClick)
     }
